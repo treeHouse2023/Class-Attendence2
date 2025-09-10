@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Class Attendance Form</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.12.15/dist/sweetalert2.all.min.js"></script>
+
+    <!-- FontAwesome for Social Icons -->
+    <link rel="icon" href="favv.png" type="image/png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        background: #0d0d0d;
+        color: #fff;
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      .brand-banner {
+        text-align: center;
+        padding: 15px;
+        background: linear-gradient(90deg, #ff6600, #ff8533);
+        color: #fff;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+
+      .form-container {
+        max-width: 500px;
+        margin: 30px auto;
+        padding: 25px 20px;
+        border-radius: 16px;
+        background: #1a1a1a;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        animation: fadeInUp 0.8s ease;
+      }
+
+      .form-container h4 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 600;
+        color: #ff6600;
+        font-size: 22px;
+      }
+
+      label {
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 6px;
+        display: block;
+      }
+
+      .form-control,
+      select {
+        background: #111;
+        border: 1px solid #ff6600;
+        color: #fff;
+        border-radius: 8px;
+        padding: 12px; /* FIX: Prevents text being cut off */
+        font-size: 14px;
+        transition: border 0.3s ease;
+      }
+
+      .form-control:focus,
+      select:focus {
+        border: 1px solid #ff8533;
+        outline: none;
+        box-shadow: none;
+      }
+
+      /* Stylish Checkboxes */
+      .subject-group div {
+        margin-bottom: 10px;
+      }
+
+      .custom-checkbox {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        font-size: 14px;
+        position: relative;
+        padding-left: 28px;
+        color: #eaeaea;
+        user-select: none;
+      }
+
+      .custom-checkbox input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      .checkmark {
+        position: absolute;
+        left: 0;
+        height: 18px;
+        width: 18px;
+        background-color: #333;
+        border-radius: 4px;
+        transition: 0.3s;
+      }
+
+      .custom-checkbox:hover input ~ .checkmark {
+        background-color: #555;
+      }
+
+      .custom-checkbox input:checked ~ .checkmark {
+        background: linear-gradient(90deg, #ff6600, #ff8533);
+      }
+
+      .checkmark:after {
+        content: "";
+        position: absolute;
+        display: none;
+      }
+
+      .custom-checkbox input:checked ~ .checkmark:after {
+        display: block;
+      }
+
+      .custom-checkbox .checkmark:after {
+        left: 6px;
+        top: 2px;
+        width: 5px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, #ff6600, #ff8533);
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 102, 0, 0.5);
+      }
+
+      /* Social Links */
+      .social-links {
+        margin-top: 25px;
+        text-align: center;
+      }
+
+      .social-links a {
+        display: inline-block;
+        margin: 0 10px;
+        font-size: 20px;
+        color: #fff;
+        transition: 0.3s;
+      }
+
+      .social-links a:hover {
+        color: #ff6600;
+        transform: translateY(-3px);
+      }
+
+      .footer-note {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 12px;
+        color: #999;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 576px) {
+        .form-container {
+          margin: 20px 10px;
+          padding: 20px 15px;
+        }
+        .form-container h4 {
+          font-size: 20px;
+        }
+        .btn-primary {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Banner -->
+    <div class="brand-banner">
+      Attendance Portal • Designed by Nishant Chauhan
+    </div>
+
+    <div class="container">
+      <div class="form-container">
+        <h4>Class Attendance</h4>
+        <form id="submit-to-google-sheet">
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name">Name:</label>
+            <input
+              class="form-control"
+              type="text"
+              name="name"
+              id="name"
+              required
+            />
+          </div>
+
+          <!-- Registration Number -->
+          <div class="form-group">
+            <label for="registration_number">Registration Number:</label>
+            <input
+              class="form-control"
+              type="text"
+              name="registration_number"
+              id="registration_number"
+              required
+            />
+          </div>
+
+          <!-- Subject -->
+          <div class="form-group subject-group">
+            <label>Select Subject:</label>
+            <label class="custom-checkbox">
+              <input
+                type="checkbox"
+                name="subject"
+                value="MGT501 - Business Environment and Indian Ethos"
+                class="subject-checkbox"
+              />
+              <span class="checkmark"></span>
+              MGT501 - Business Environment and Indian Ethos
+            </label>
+            <label class="custom-checkbox">
+              <input
+                type="checkbox"
+                name="subject"
+                value="ECO501 - Managerial Economics"
+                class="subject-checkbox"
+              />
+              <span class="checkmark"></span>
+              ECO501 - Managerial Economics
+            </label>
+            <label class="custom-checkbox">
+              <input
+                type="checkbox"
+                name="subject"
+                value="MGT502 - Accounting for Decision Making"
+                class="subject-checkbox"
+              />
+              <span class="checkmark"></span>
+              MGT502 - Accounting for Decision Making
+            </label>
+            <label class="custom-checkbox">
+              <input
+                type="checkbox"
+                name="subject"
+                value="MGT503 - Management Process and Organisational Behaviour"
+                class="subject-checkbox"
+              />
+              <span class="checkmark"></span>
+              MGT503 - Management Process and Organisational Behaviour
+            </label>
+            <label class="custom-checkbox">
+              <input
+                type="checkbox"
+                name="subject"
+                value="ECO502 - Quantitative Methods"
+                class="subject-checkbox"
+              />
+              <span class="checkmark"></span>
+              ECO502 - Quantitative Methods
+            </label>
+            <label class="custom-checkbox">
+              <input
+                type="checkbox"
+                name="subject"
+                value="MGT504A - Workshop on Business Communication"
+                class="subject-checkbox"
+              />
+              <span class="checkmark"></span>
+              MGT504A - Workshop on Business Communication
+            </label>
+          </div>
+
+          <!-- Date -->
+          <div class="form-group">
+            <label for="date">Date:</label>
+            <input
+              class="form-control"
+              type="date"
+              name="date"
+              id="date"
+              required
+            />
+          </div>
+
+          <!-- Lecture Time -->
+          <div class="form-group">
+            <label for="lecture_time">Lecture Time:</label>
+            <select
+              class="form-control"
+              name="lecture_time"
+              id="lecture_time"
+              required
+            >
+              <option value="" disabled selected hidden>Choose...</option>
+              <option value="9:30 - 10:30">9:30 - 10:30</option>
+              <option value="10:30 - 11:30">10:30 - 11:30</option>
+              <option value="11:30 - 12:30">11:30 - 12:30</option>
+              <option value="12:30 - 1:30">12:30 - 1:30</option>
+              <option value="1:30 - 2:30">1:30 - 2:30</option>
+              <option value="2:30 - 3:30">2:30 - 3:30</option>
+              <option value="3:30 - 4:30">3:30 - 4:30</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            Submit
+          </button>
+        </form>
+
+        <!-- Social Media Links -->
+        <div class="social-links">
+          <a href="mailto:nishant852800@gmail.com" target="_blank"
+            ><i class="fas fa-envelope"></i
+          ></a>
+          <a
+            href="https://twitter.com/nishant852800"
+            target="_blank"
+            aria-label="Twitter"
+            ><i class="fab fa-twitter"></i
+          ></a>
+          <a
+            href="https://nishant-chauhan-portfolio.vercel.app/"
+            target="_blank"
+            aria-label="Portfolio"
+            ><i class="fas fa-globe"></i
+          ></a>
+          <a
+            href="https://www.instagram.com/nishant.chauhan20/"
+            target="_blank"
+            aria-label="Instagram"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a
+            href="https://www.linkedin.com/in/nishant-chauhan-870239234/"
+            target="_blank"
+            aria-label="LinkedIn"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a
+            href="https://github.com/treeHouse2023"
+            target="_blank"
+            aria-label="GitHub"
+            ><i class="fab fa-github"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">Made with ❤️ by Nishant Chauhan</div>
+
+    <script>
+      const scriptURL =
+        "https://script.google.com/macros/s/AKfycbzFDrijWvo1tRT0Alr-YoBXnwdieXWM3-LHuOAxt5zs0JCacLiRdRYaSfc0mloyzMp9AQ/exec";
+      const form = document.getElementById("submit-to-google-sheet");
+      const subjectCheckboxes = document.querySelectorAll(".subject-checkbox");
+
+      // Only allow one subject checkbox at a time
+      subjectCheckboxes.forEach((checkbox) => {
+        checkbox.addEventListener("change", () => {
+          if (checkbox.checked) {
+            subjectCheckboxes.forEach((other) => {
+              if (other !== checkbox) other.checked = false;
+            });
+          }
+        });
+      });
+
+      // Submit form
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let formData = new FormData(form);
+
+        let selectedSubject = "";
+        subjectCheckboxes.forEach((cb) => {
+          if (cb.checked) selectedSubject = cb.value;
+        });
+        if (!selectedSubject) {
+          swal("Error", "Please select a subject.", "error");
+          return;
+        }
+
+        formData.delete("subject");
+        formData.append("subject", selectedSubject);
+
+        fetch(scriptURL, { method: "POST", body: formData })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.result === "success") {
+              swal("Done", "Submitted Successfully.", "success");
+              form.reset();
+            } else {
+              swal("Error", "Google Script Error: " + data.message, "error");
+            }
+          })
+          .catch((err) => {
+            console.error("Error:", err);
+            swal("Error", "Something went wrong. Please try again!", "error");
+          });
+      });
+    </script>
+  </body>
+</html>
